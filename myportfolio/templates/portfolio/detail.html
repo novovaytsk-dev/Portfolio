@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load static thumbnail %}
+
+{% block title %}{{ project.title }}{% endblock %}
+
+{% block extra_head %}
+<meta name="description" content="{{ project.meta_description }}">
+<meta property="og:title" content="{{ project.title }}">
+<meta property="og:description" content="{{ project.meta_description }}">
+{% if project.image %}
+    {% thumbnail project.image "1200x630" crop="center" as im %}
+    <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ im.url }}">
+{% endif %}
+{% endblock %}
+
+{% block content %}
+<article class="project-detail">
+    <a href="{% url 'project_list' %}" class="back-link">← Назад к проектам</a>
+    {% if project.image %}
+        <div class="detail-image" id="main-image">
+            {% thumbnail project.image "800" as im %}
+            <img src="{{ im.url }}" alt="{{ project.title }}" id="lightbox-trigger">
+        </div>
+    {% endif %}
+    <h1>{{ project.title }}</h1>
+    <div class="detail-meta">
+        <span>Дата: {{ project.completion_date }}</span>
+        <span>Статус: {{ project.get_status_display }}</span>
+    </div>
+    <div class="detail-description">{{ project.description|safe }}</div>
+    <div class="detail-links">
+        {% if project.project_url %}
+            <a href="{{ project.project_url }}" class="btn" target="_blank">Демо</a>
+        {% endif %}
+        {% if project.github_url %}
+            <a href="{{ project.github_url }}" class="btn" target="_blank">GitHub</a>
+        {% endif %}
+    </div>
+</article>
+
+<div id="lightbox" class="lightbox">
+    <span class="close">&times;</span>
+    <img class="lightbox-content" id="lightbox-img">
+</div>
+{% endblock %}

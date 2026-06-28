@@ -1,0 +1,27 @@
+:root {
+    --admin-bg: #1e1e2d;
+    --admin-header: #1b1b28;
+    --accent: #00c9a7;
+    --text: #e0e0e0;
+}
+
+body, #container, .module h2, .module caption, .selector-chosen h2 {
+    background: var(--admin-bg) !important;
+    color: var(--text) !important;
+}
+#header {
+    background: var(--admin-header) !important;
+    color: var(--accent) !important;
+}
+#branding h1 a, #user-tools a {
+    color: var(--accent) !important;
+}
+.module, .submit-row, .form-row {
+    background: #252536 !important;
+    border: 1px solid #2d2d3f !important;
+}
+input[type="text"], input[type="password"], textarea, select {
+    background: #2b2b3a !important;
+    color: #fff !important;
+    border: 1px solid #444 !important;
+}

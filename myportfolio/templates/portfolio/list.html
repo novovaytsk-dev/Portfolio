@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% load static thumbnail %}
+
+{% block title %}
+    {% if current_category %}
+        {{ current_category.name }} | Проекты
+    {% else %}
+        Проекты
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+<h1>Мои проекты</h1>
+
+{% if categories %}
+<div class="category-filter">
+    <a href="{% url 'project_list' %}" class="category-link {% if not current_category %}active{% endif %}">Все</a>
+    {% for cat in categories %}
+        <a href="{% url 'project_list_by_category' cat.slug %}" class="category-link {% if current_category.slug == cat.slug %}active{% endif %}">{{ cat.name }}</a>
+    {% endfor %}
+</div>
+{% endif %}
+
+<div class="projects-grid">
+    {% for project in projects %}
+    <article class="project-card reveal" data-animation="fade-up">
+        <a href="{{ project.get_absolute_url }}">
+            <div class="card-image">
+                {% if project.image %}
+                    {% thumbnail project.image "600x600" crop="center" as im %}
+                    <img src="{{ im.url }}" alt="{{ project.title }}">
+                {% else %}
+                    <div class="placeholder">Изображение отсутствует</div>
+                {% endif %}
+            </div>
+            <div class="card-body">
+                <h2 class="card-title">{{ project.title }}</h2>
+                {% if project.category %}
+                <span class="card-category">{{ project.category.name }}</span>
+                {% endif %}
+                <p class="card-description">{{ project.meta_description|default:project.description|striptags|truncatechars:120 }}</p>
+                <div class="card-tech">
+                    {% for tech in project.technologies.split|slice:":4" %}
+                        <span class="tag">{{ tech.strip|title }}</span>
+                    {% endfor %}
+                </div>
+                <time class="card-date">{{ project.completion_date|date:"Y" }}</time>
+            </div>
+        </a>
+    </article>
+    {% empty %}
+    <p>Пока нет опубликованных проектов в этой категории.</p>
+    {% endfor %}
+</div>
+
+{% if is_paginated %}
+<nav class="pagination">
+    {% for num in page_obj.paginator.page_range %}
+        <a href="?page={{ num }}" class="{% if num == page_obj.number %}active{% endif %}">{{ num }}</a>
+    {% endfor %}
+</nav>
+{% endif %}
+{% endblock %}
